@@ -1,6 +1,10 @@
 # 简历筛选 MCP 服务器
 
-基于 Nest.js 开发的 Model Context Protocol (MCP) 服务器，用于从邮箱中智能筛选和排序简历。
+基于 Nest.js 开发的 Model Context Protocol (MCP) 服务器,用于从邮箱中智能筛选和排序简历。
+
+<a href="https://glama.ai/mcp/servers/@xinmu-wyb/mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@xinmu-wyb/mcp/badge" alt="Resume Filter Server MCP server" />
+</a>
 
 ## 功能特性
 
@@ -8,8 +12,8 @@
 - 📄 **多格式支持**: 支持 PDF、DOC、DOCX 格式的简历解析
 - 🔍 **智能搜索**: 基于关键词、职位、技能、经验等多维度搜索
 - 📊 **智能排序**: 支持按相关性、日期、经验、姓名排序
-- 📈 **数据分析**: 提供简历统计信息（按职位、经验、教育背景分布）
-- 🛠️ **MCP 协议**: 与 AI 助手（Claude、ChatGPT）无缝集成
+- 📈 **数据分析**: 提供简历统计信息(按职位、经验、教育背景分布)
+- 🛠️ **MCP 协议**: 与 AI 助手(Claude、ChatGPT)无缝集成
 - 📝 **完整日志**: 文件日志和控制台日志
 
 ## 技术栈
@@ -33,13 +37,13 @@ yarn install
 
 ## 配置
 
-1. 复制环境变量示例文件：
+1. 复制环境变量示例文件:
 
 ```bash
 cp .env.example .env
 ```
 
-2. 编辑 `.env` 文件，配置邮件服务器信息：
+2. 编辑 `.env` 文件,配置邮件服务器信息:
 
 ```env
 # 邮件服务器配置
@@ -55,22 +59,22 @@ IMAP_MAILBOX=INBOX
 
 ### 163 邮箱配置说明
 
-如果使用 163 邮箱，需要：
+如果使用 163 邮箱,需要:
 
-1. 登录 163 邮箱网页版：https://mail.163.com
+1. 登录 163 邮箱网页版:https://mail.163.com
 2. 进入"设置" → "POP3/SMTP/IMAP"
 3. 开启"IMAP/SMTP服务"
-4. 生成授权码（不是登录密码）
-5. 使用授权码作为 `IMAP_PASS`，邮箱地址作为 `IMAP_USER`
+4. 生成授权码(不是登录密码)
+5. 使用授权码作为 `IMAP_PASS`,邮箱地址作为 `IMAP_USER`
 
 ## 部署
 
-详细的部署指南请参考 [DEPLOYMENT.md](./DEPLOYMENT.md)，包含以下部署方式：
+详细的部署指南请参考 [DEPLOYMENT.md](./DEPLOYMENT.md),包含以下部署方式:
 
-- ✅ **直接部署**：适用于快速测试和开发
-- ✅ **PM2 部署**：推荐用于生产环境，支持进程管理和自动重启
-- ✅ **Docker 部署**：容器化部署，便于管理和扩展
-- ✅ **系统服务部署**：使用 systemd 实现开机自启
+- ✅ **直接部署**:适用于快速测试和开发
+- ✅ **PM2 部署**:推荐用于生产环境,支持进程管理和自动重启
+- ✅ **Docker 部署**:容器化部署,便于管理和扩展
+- ✅ **系统服务部署**:使用 systemd 实现开机自启
 
 ## 使用
 
@@ -92,7 +96,7 @@ npm run start:prod
 
 ### 作为 MCP 服务器使用
 
-在 Claude Desktop 或其他支持 MCP 的客户端中配置：
+在 Claude Desktop 或其他支持 MCP 的客户端中配置:
 
 ```json
 {
@@ -105,11 +109,11 @@ npm run start:prod
 }
 ```
 
-**注意**: NestJS 构建后的文件在 `dist/src/` 目录下，路径应该是 `dist/src/main.js`。
+**注意**: NestJS 构建后的文件在 `dist/src/` 目录下,路径应该是 `dist/src/main.js`。
 
 ## MCP 工具
 
-服务器提供以下工具供 AI 助手调用：
+服务器提供以下工具供 AI 助手调用:
 
 ### 1. fetch_resumes_from_email
 
@@ -117,8 +121,8 @@ npm run start:prod
 
 **参数**:
 
-- `since` (可选): ISO 8601 格式的日期，获取此日期之后的邮件
-- `limit` (可选): 最多获取的邮件数量，默认 50
+- `since` (可选): ISO 8601 格式的日期,获取此日期之后的邮件
+- `limit` (可选): 最多获取的邮件数量,默认 50
 
 **示例**:
 
@@ -185,7 +189,7 @@ npm run start:prod
 
 ## MCP 资源
 
-服务器提供以下资源：
+服务器提供以下资源:
 
 - `resume://all`: 所有简历列表
 - `resume://statistics`: 简历统计信息
@@ -210,7 +214,7 @@ src/
 
 ## 搜索算法
 
-搜索使用多维度评分系统：
+搜索使用多维度评分系统:
 
 - **关键词匹配** (30%): 在姓名、职位、摘要、技能中搜索
 - **职位匹配** (25%): 职位名称匹配
@@ -218,11 +222,11 @@ src/
 - **经验匹配** (15%): 工作年限匹配
 - **教育背景** (10%): 教育背景匹配
 
-最终分数在 0-1 之间，分数越高表示匹配度越高。
+最终分数在 0-1 之间,分数越高表示匹配度越高。
 
 ## 日志
 
-日志文件保存在 `./logs` 目录下，按日期命名（例如：`app-2024-01-01.log`）。
+日志文件保存在 `./logs` 目录下,按日期命名(例如:`app-2024-01-01.log`)。
 
 可以通过环境变量配置日志级别和文件设置。
 
@@ -245,4 +249,4 @@ MIT
 
 ## 贡献
 
-欢迎提交 Issue 和 Pull Request！
+欢迎提交 Issue 和 Pull Request!
